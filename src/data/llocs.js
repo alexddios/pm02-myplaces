@@ -11,13 +11,13 @@ export const llocs = [
     nombre: 'Sagrada Familia',
     categoria: 'Arquitectura',
     descripcion:
-      'La basilica de Antoni Gaudi destaca por sus torres, sus fachadas y la luz de sus vidrieras.',
+      'La basílica de Antoni Gaudí destaca por sus torres, sus fachadas y la luz de sus vidrieras.',
   },
   {
     id: '3',
     nombre: 'Platja de la Barceloneta',
     categoria: 'Mar',
     descripcion:
-      'Una playa junto al barrio de la Barceloneta. Un lugar para caminar por el paseo y disfrutar del Mediterraneo.',
+      'Una playa junto al barrio de la Barceloneta. Un lugar para caminar por el paseo y disfrutar del Mediterráneo.',
   },
 ];

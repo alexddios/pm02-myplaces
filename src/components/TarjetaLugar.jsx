@@ -1,82 +1,76 @@
-import {Pressable, StyleSheet, Text, View} from "react-native";
-import {router} from "expo-router";
-import {colores} from "../constants/colores";
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { router } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
+import { colores, radio, sombra } from '../constants/colores';
+import { datosCategoria } from '../constants/categorias';
+import IconoCategoria from './IconoCategoria';
 
-export default function TarjetaLugar({lugar,eliminarLugar}){
-   return(
-       <View style={styles.tarjeta}>
-           <View style={styles.chip}>
-               <Text style={styles.textoChip}>{lugar.categoria}</Text>
-           </View>
-           <Text style={styles.nombre}>{lugar.nombre}</Text>
-           {/* Las dos acciones en la misma fila: la principal rellena, la de borrar con borde. */}
-           <View style={styles.acciones}>
-               {/* En web, <Link asChild> pierde el style en forma de función,
-                  así que navegamos con router.push para conservar el efecto al pulsar. */}
-               <Pressable
-                   accessibilityRole="button"
-                   accessibilityLabel={`Ver ${lugar.nombre}`}
-                   onPress={() =>
-                       router.push({ pathname: '/detall/[id]', params: { id: lugar.id } })
-                   }
-                   style={({ pressed }) => [styles.boton, pressed && styles.pulsado]}
-               >
-                   <Text style={styles.textoBoton}>Ver detalle</Text>
-               </Pressable>
-               <Pressable
-                   accessibilityRole="button"
-                   accessibilityLabel={`Eliminar ${lugar.nombre}`}
-                   onPress={() => eliminarLugar(lugar.id)}
-                   style={({ pressed }) => [styles.botonEliminar, pressed && styles.pulsado]}
-               >
-                   <Text style={styles.textoEliminar}>Eliminar</Text>
-               </Pressable>
-           </View>
-       </View>
-   )
+// Tarjeta de un lugar en la lista. Toda la tarjeta abre el detalle;
+// el botón de la papelera lo elimina.
+export default function TarjetaLugar({ lugar, eliminarLugar }) {
+  const categoria = datosCategoria(lugar.categoria);
+
+  return (
+    <View style={styles.tarjeta}>
+      {/* En web, <Link asChild> pierde el style en forma de función,
+          así que navegamos con router.push para conservar el efecto al pulsar. */}
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`Ver ${lugar.nombre}`}
+        onPress={() => router.push({ pathname: '/detall/[id]', params: { id: lugar.id } })}
+        style={({ pressed }) => [styles.zona, pressed && styles.pulsado]}
+      >
+        <IconoCategoria categoria={lugar.categoria} />
+        <View style={styles.textos}>
+          <Text style={[styles.categoria, { color: categoria.color }]}>{lugar.categoria}</Text>
+          <Text style={styles.nombre} numberOfLines={2}>{lugar.nombre}</Text>
+          {lugar.descripcion ? (
+            <Text style={styles.descripcion} numberOfLines={2}>{lugar.descripcion}</Text>
+          ) : null}
+        </View>
+        <Ionicons name="chevron-forward" size={20} color={colores.textoTenue} />
+      </Pressable>
+
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`Eliminar ${lugar.nombre}`}
+        hitSlop={8}
+        onPress={() => eliminarLugar(lugar.id)}
+        style={({ pressed }) => [styles.eliminar, pressed && styles.pulsado]}
+      >
+        <Ionicons name="trash-outline" size={18} color={colores.peligro} />
+      </Pressable>
+    </View>
+  );
 }
+
 const styles = StyleSheet.create({
-    tarjeta: {
-        padding: 18,
-        gap: 10,
-        backgroundColor: colores.superficie,
-        borderRadius: 12,
-        borderLeftWidth: 5,
-        borderLeftColor: colores.principal,
-        shadowColor: '#000',
-        shadowOpacity: 0.06,
-        shadowRadius: 8,
-        shadowOffset: { width: 0, height: 2 },
-        elevation: 2,
-    },
-    chip: {
-        alignSelf: 'flex-start',
-        backgroundColor: colores.principalSuave,
-        borderRadius: 999,
-        paddingHorizontal: 10,
-        paddingVertical: 3,
-    },
-    textoChip: { fontSize: 12, fontWeight: '700', color: colores.principal },
-    nombre: { fontSize: 20, fontWeight: '700', color: colores.texto },
-    acciones: { flexDirection: 'row', gap: 10, marginTop: 4 },
-    boton: {
-        flex: 1,
-        backgroundColor: colores.principal,
-        borderRadius: 999,
-        minHeight: 44,
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    pulsado: { opacity: 0.7 },
-    textoBoton: { color: colores.sobrePrincipal, fontSize: 15, fontWeight: '600' },
-    botonEliminar: {
-        borderWidth: 1.5,
-        borderColor: colores.peligro,
-        borderRadius: 999,
-        paddingHorizontal: 18,
-        minHeight: 44,
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    textoEliminar: { color: colores.peligro, fontSize: 15, fontWeight: '600' },
+  tarjeta: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: colores.superficie,
+    borderRadius: radio.l,
+    paddingRight: 8,
+    ...sombra,
+  },
+  zona: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
+    padding: 16,
+  },
+  textos: { flex: 1, gap: 2 },
+  categoria: { fontSize: 12, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.6 },
+  nombre: { fontSize: 17, fontWeight: '700', color: colores.texto },
+  descripcion: { fontSize: 14, lineHeight: 19, color: colores.textoSuave },
+  eliminar: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: colores.peligroSuave,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  pulsado: { opacity: 0.7 },
 });
