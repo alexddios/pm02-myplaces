@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { colores, radio, sombra } from '../constants/colores';
 import { datosCategoria } from '../constants/categorias';
 import IconoCategoria from './IconoCategoria';

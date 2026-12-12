@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { router } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { useLugares } from '../context/lugares';
 import { colores, radio, sombra } from '../constants/colores';
 import { NOMBRES_CATEGORIAS, datosCategoria } from '../constants/categorias';

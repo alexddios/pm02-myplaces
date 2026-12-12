@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { useNetInfo } from '@react-native-community/netinfo';
-import { Ionicons } from '@expo/vector-icons';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { colores, radio } from '../constants/colores';
 
 // Traduce el tipo de red que da NetInfo (en inglés) a un texto y un icono.
