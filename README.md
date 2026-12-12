@@ -4,16 +4,18 @@ Aplicación móvil hecha con **React Native + Expo** (JavaScript) para consultar
 
 Práctica 2 · UT2 / RA2 · Programación Multimedia y Dispositivos Móviles.
 
+**Pruébala en el navegador:** [alexddios.github.io/proyectos/myplaces](https://alexddios.github.io/proyectos/myplaces) (la misma app exportada para la web, dentro de un marco de móvil).
+
 ## Funcionalidades
 
 | Apartado | Qué hace la app |
 |---|---|
-| A · Navegación y componentes | Lista de lugares, pantalla de detalle (`/detall/[id]`) y formulario. Componentes reutilizables `TarjetaLugar` y `EstadoConexion`. |
-| B · Formulario y validación | Pantalla «Nuevo lugar» con nombre, descripción y categoría. No deja guardar un nombre vacío (ni solo con espacios) y avisa del error. Vuelve a la lista al guardar. |
+| A · Navegación y componentes | Lista de lugares, pantalla de detalle (`/detall/[id]`) y formulario. Componentes reutilizables `TarjetaLugar`, `EstadoConexion`, `IconoCategoria` y `Boton`. |
+| B · Formulario y validación | Pantalla «Nuevo lugar» con nombre, descripción y categoría. No deja guardar un nombre vacío (ni solo con espacios): el campo se pone en rojo y el aviso sale debajo. Vuelve a la lista al guardar. |
 | C · Persistencia local | Los lugares se guardan con AsyncStorage y se recuperan al reiniciar. Se pueden eliminar. Si no hay ninguno, se muestra un mensaje de lista vacía. |
-| D · Consulta HTTP/HTTPS | Pantalla «Descubrir» que consulta una API pública con `fetch`. Tiene estados de carga, error (con botón «Reintentar») y lista vacía. |
+| D · Consulta HTTP/HTTPS | Pantalla «Descubrir» que consulta una API pública con `fetch`. Tiene estados de carga, error (con botón «Reintentar») y lista vacía. Al tocar un lugar se abre su artículo de Wikipedia. |
 | E · Ubicación y permisos | Botón «Usar mi ubicación» en «Descubrir»: pide permiso, muestra las coordenadas y busca lugares cerca del usuario. Si se deniega, muestra un aviso y sigue mostrando los lugares de Palma. |
-| F · Conectividad | Franja con el estado de la red y su tipo (wifi, datos móviles). Sin conexión, «Descubrir» no hace la consulta, avisa al usuario y vuelve a cargar sola cuando vuelve la red. |
+| F · Conectividad | Etiqueta con el estado de la red y su tipo (wifi, datos móviles). Sin conexión, «Descubrir» no hace la consulta, avisa al usuario y vuelve a cargar sola cuando vuelve la red. |
 
 ## Requisitos
 
@@ -35,7 +37,7 @@ npx expo start
 
 - **Móvil:** escanear el código QR con Expo Go (Android) o con la cámara (iOS).
 - **Emulador Android:** pulsar `a` en la terminal.
-- **Navegador:** pulsar `w` (sirve para ver la interfaz, pero sin GPS ni tipo de red).
+- **Navegador:** pulsar `w` (la ubicación la da el navegador, que pide permiso, y no se sabe el tipo de red).
 
 Si después de cambiar dependencias la app muestra una versión antigua, arrancar limpiando la caché:
 
@@ -55,14 +57,26 @@ src/
 │   └── descubrir.jsx         # Consulta a la API, ubicación y conectividad
 ├── components/
 │   ├── TarjetaLugar.jsx      # Tarjeta de un lugar en la lista
-│   └── EstadoConexion.jsx    # Franja con el estado de la red
+│   ├── EstadoConexion.jsx    # Etiqueta con el estado de la red
+│   ├── IconoCategoria.jsx    # Icono y color de cada categoría
+│   └── Boton.jsx             # Botón común (principal, secundario, suave, peligro)
 ├── context/
 │   └── lugares.jsx           # Estado global de los lugares + AsyncStorage
 ├── constants/
-│   └── colores.js            # Paleta de colores común
+│   ├── colores.js            # Colores, radios y sombra comunes
+│   └── categorias.js         # Icono y color de cada categoría
 └── data/
     └── llocs.js              # Lugares de ejemplo
 ```
+
+## Diseño
+
+- **Tema común** en `src/constants/colores.js`: verde azulado como color de la marca, naranja para la acción principal, radios y una sombra suave. Las pantallas no escriben colores a mano.
+- **Cada categoría tiene su icono y su color** (Naturaleza, Arquitectura, Mar y Otros), en `src/constants/categorias.js`. Se usan en la lista, el detalle y el formulario.
+- **Inicio con cabecera grande**, el estado de la red y los botones «Añadir lugar» y «Descubrir». El detalle tiene una cabecera del color de la categoría.
+- **Iconos de Ionicons**, importados solos (`@expo/vector-icons/Ionicons`) para que la versión web no cargue las demás fuentes de iconos.
+- **Accesibilidad:** botones con `accessibilityRole` y etiqueta, categorías como `radio` con su estado y zonas táctiles de al menos 44 px.
+- **Pantallas anchas:** el contenido no pasa de 640 px y se centra, para que en tablet o en la web no quede estirado.
 
 ## Datos
 
@@ -94,6 +108,7 @@ src/
 | `@react-native-async-storage/async-storage` | Persistencia local |
 | `expo-location` | Permiso y lectura de la ubicación |
 | `@react-native-community/netinfo` | Estado y tipo de conexión |
+| `@expo/vector-icons` | Iconos (solo Ionicons) |
 
 Todas se instalaron con `npx expo install` para que sus versiones sean compatibles con el SDK 58.
 
@@ -114,7 +129,7 @@ Entornos de prueba, los dos con Expo Go:
 
 ### Capturas
 
-Todas están en la carpeta [`capturas/`](capturas/). Las pruebas 2 y 4 se han grabado en vídeo porque lo que se comprueba es un cambio (reiniciar la app, quitar y devolver la red).
+Todas están en la carpeta [`capturas/`](capturas/). Se hicieron antes de rediseñar la interfaz, así que los colores y la disposición no coinciden con la versión actual, pero el comportamiento que comprueban es el mismo. Las pruebas 2 y 4 se han grabado en vídeo porque lo que se comprueba es un cambio (reiniciar la app, quitar y devolver la red).
 
 #### Pantallas principales
 
@@ -140,7 +155,7 @@ Todas están en la carpeta [`capturas/`](capturas/). Las pruebas 2 y 4 se han gr
 - Probado en un emulador Android y en un móvil físico (Xiaomi Redmi Note 14 Pro 5G), los dos con Expo Go. No se ha probado en iOS y no se ha generado APK.
 - En el emulador la ubicación no funcionó: aunque se fijó una posición desde *Extended Controls → Location* de Android Studio, la app mostraba «No se ha podido obtener la ubicación». Por eso la prueba 5 se hizo en el móvil físico, con GPS real.
 - El modo sin conexión se ha probado activando el modo avión del móvil.
-- En la versión web el navegador no informa del tipo de red, así que la franja muestra «red desconocida». En el móvil muestra «wifi» o «datos móviles».
-- En la versión web el aviso de nombre vacío del formulario (`Alert.alert`) no se muestra; en el móvil sí.
+- En la versión web el navegador no informa del tipo de red, así que la etiqueta solo dice «Conectado». En el móvil muestra también «wifi» o «datos móviles».
+- En la versión web `Alert.alert` no muestra nada. Por eso el aviso de nombre vacío también se ve debajo del campo, y en la web no aparece la confirmación «Lugar añadido».
 - La API busca en un radio máximo de 10 km. En zonas con pocos artículos en Wikipedia en español la lista puede salir vacía.
 - «Conectado» indica que hay red, pero no garantiza que la API responda; en ese caso se muestra la pantalla de error con «Reintentar».
