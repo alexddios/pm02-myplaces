@@ -159,3 +159,7 @@ Todas están en la carpeta [`capturas/`](capturas/). Se hicieron antes de redise
 - En la versión web `Alert.alert` no muestra nada. Por eso el aviso de nombre vacío también se ve debajo del campo, y en la web no aparece la confirmación «Lugar añadido».
 - La API busca en un radio máximo de 10 km. En zonas con pocos artículos en Wikipedia en español la lista puede salir vacía.
 - «Conectado» indica que hay red, pero no garantiza que la API responda; en ese caso se muestra la pantalla de error con «Reintentar».
+
+## Licencia
+
+Código bajo licencia [MIT](LICENSE) © 2026 Álex De Dios.
